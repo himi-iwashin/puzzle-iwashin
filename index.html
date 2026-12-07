@@ -538,3 +538,29 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remo
  new MutationObserver(()=>{const n=Number((combo.textContent.match(/[0-9]+/)||[])[0])||0;if(n>=5&&n!==last)celebrate(n);if(n===0)last=0}).observe(combo,{childList:true,characterData:true,subtree:true});
 })();
 </script>
+
+<style>
+/* 5コンボ以上はFISH COMBOの直下で、大きな太鼓を鳴らす */
+.festivalDrumStage{display:none!important}
+.comboBurst .festivalDrumLarge{display:block;font-size:clamp(116px,30vw,188px);line-height:.82;margin:2px auto 0;filter:drop-shadow(0 8px 8px #052b4288);transform-origin:50% 80%;animation:festivalDrumBeat .42s ease-in-out infinite alternate}
+@keyframes festivalDrumBeat{to{transform:translateY(-10px) rotate(7deg) scale(1.08)}}
+@media(max-height:700px){.comboBurst .festivalDrumLarge{font-size:clamp(92px,23vw,142px)}}
+@media(prefers-reduced-motion:reduce){.comboBurst .festivalDrumLarge{animation:none}}
+</style>
+<script>
+(()=>{
+ const addFestivalDrum=()=>document.querySelectorAll('.comboBurst').forEach(banner=>{
+  const label=banner.querySelector('.combo-label');
+  if(!label||!label.textContent.includes('FISH COMBO!')||banner.querySelector('.festivalDrumLarge'))return;
+  const drum=document.createElement('span');drum.className='festivalDrumLarge';drum.setAttribute('aria-hidden','true');drum.textContent='🥁';label.after(drum);
+ });
+ addFestivalDrum();new MutationObserver(addFestivalDrum).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<style>
+/* 太鼓をFISH COMBOのすぐ下で、スマホでも目立つ大きさに */
+.comboBurst .festivalDrumLarge{display:block;position:relative;z-index:1;width:100%;font-size:clamp(154px,42vw,244px);line-height:.82;margin:-2px auto 0;filter:drop-shadow(0 9px 10px #052b4288);transform-origin:50% 80%;animation:festivalDrumBeat .42s ease-in-out infinite alternate}
+@media(max-height:700px){.comboBurst .festivalDrumLarge{font-size:clamp(118px,31vw,180px)}}
+@media(prefers-reduced-motion:reduce){.comboBurst .festivalDrumLarge{animation:none}}
+</style>
