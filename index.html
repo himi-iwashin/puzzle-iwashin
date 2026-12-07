@@ -564,3 +564,33 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remo
 @media(max-height:700px){.comboBurst .festivalDrumLarge{font-size:clamp(118px,31vw,180px)}}
 @media(prefers-reduced-motion:reduce){.comboBurst .festivalDrumLarge{animation:none}}
 </style>
+
+
+<script>
+(()=>{
+ const style=document.createElement('style');
+ style.textContent=
+  '.comboBurst .festivalDrumLarge{display:none!important}'+
+  '.comboBurst .festivalShowStage{position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:clamp(2px,2vw,12px);width:100%;height:clamp(118px,31vw,170px);margin:0 auto 2px;pointer-events:none}'+
+  '.comboBurst .festivalBigDrum{display:block;flex:0 0 auto;width:clamp(78px,21vw,126px);height:clamp(78px,21vw,126px);object-fit:contain;transform-origin:50% 72%;filter:drop-shadow(0 7px 7px #052b4288);animation:festivalBigBeat .34s ease-in-out infinite alternate}'+
+  '.comboBurst .festivalHappiActor{display:block;flex:0 0 auto;width:clamp(122px,32vw,174px);height:clamp(112px,30vw,164px);background-image:url("https://himi-iwashin.github.io/iwashin-matsuri/iwashin_drum_0.png");background-repeat:no-repeat;background-size:300% 100%;background-position:0% center;filter:drop-shadow(0 6px 7px #052b4277);animation:festivalHappiDance .54s steps(1,end) infinite}'+
+  '.comboBurst .festivalChantLine{position:absolute;left:0;right:0;bottom:0;text-align:center;color:#fff;font-size:clamp(14px,3.6vw,20px);font-weight:1000;line-height:1.1;text-shadow:0 2px 5px #7a241a,0 0 10px #ffcf67}'+
+  '@keyframes festivalBigBeat{to{transform:rotate(-8deg) translateY(-6px) scale(1.07)}}'+
+  '@keyframes festivalHappiDance{0%,33%{background-position:0% center}34%,66%{background-position:50% center}67%,100%{background-position:100% center}}'+
+  '@media(max-height:680px){.comboBurst .festivalShowStage{height:112px}.comboBurst .festivalBigDrum{width:clamp(68px,18vw,100px);height:clamp(68px,18vw,100px)}.comboBurst .festivalHappiActor{width:clamp(106px,27vw,140px);height:104px}}'+
+  '@media(prefers-reduced-motion:reduce){.comboBurst .festivalBigDrum,.comboBurst .festivalHappiActor{animation:none}}';
+ document.head.appendChild(style);
+ const attachFestivalStage=()=>document.querySelectorAll('.comboBurst').forEach(banner=>{
+  const label=banner.querySelector('.combo-label');
+  if(!label||!label.textContent.includes('FISH COMBO!')||banner.querySelector('.festivalShowStage'))return;
+  const stage=document.createElement('div');
+  stage.className='festivalShowStage';
+  stage.setAttribute('role','img');
+  stage.setAttribute('aria-label','FISH COMBOのお祭り演出。大きな太鼓とはっぴ姿で太鼓を叩くイワシん。いやさー、いやさー！');
+  stage.innerHTML='<img class="festivalBigDrum" src="https://himi-iwashin.github.io/iwashin-matsuri/icon_taiko.svg" alt=""><span class="festivalHappiActor" aria-hidden="true"></span><span class="festivalChantLine" aria-hidden="true">いやさー！いやさー！</span>';
+  label.after(stage);
+ });
+ attachFestivalStage();
+ new MutationObserver(attachFestivalStage).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
