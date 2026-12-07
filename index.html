@@ -502,14 +502,39 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remo
 </script>
 
 <script>
-(()=>{const start=document.getElementById('startBtn');if(!start)return;start.addEventListener('click',()=>{const online=Number(window.__iwashinOnlineMoves)>0&&typeof window.__iwashinBattleRandom==='function';if(!online)window.__iwashinOnlineTurnAllowed=undefined},{capture:true})})();
-</script>
+(()=>{const start=document.getElementById('startBtn');if(!start)return;start.addEventListener('click',()=>{const online=Number(window.__iwashinOnlineMoves)>0&&typeof window.__iwashinBattleRandom==='function';if(!online)window.__iwashinOnlineTurnAllowed=undefined},{capture:true})})();</script>
+
 <script>
 (()=>{
- const combo=document.getElementById('combo'),grid=document.getElementById('grid');if(!combo||!grid)return;let last=0,busy=false;
- const css=document.createElement('style');css.textContent='.festivalBurst{position:absolute;inset:0;z-index:8;pointer-events:none;display:grid;place-items:center;overflow:hidden}.festivalBanner{font-weight:1000;font-size:clamp(28px,8vw,58px);color:#fff6a7;-webkit-text-stroke:2px #a52220;text-shadow:0 5px 0 #6b1b24,0 0 24px #ffb52f;animation:festivalPop .9s cubic-bezier(.2,1.5,.4,1) both}.festivalChant{position:absolute;top:18%;font-size:clamp(18px,5vw,34px);font-weight:1000;color:#fff;text-shadow:0 3px #bc352c,0 0 14px #ffcf67;animation:festivalPop .7s ease-out both}.festivalLion{position:absolute;bottom:7%;left:4%;font-size:clamp(45px,12vw,90px);animation:lionDance .8s ease-in-out 3}.festivalFloat{position:absolute;bottom:-50px;right:5%;font-size:clamp(38px,10vw,78px);animation:taikodai .9s ease-in-out 3}.festivalConfetti{position:absolute;inset:0;background:radial-gradient(circle at 15% 20%,#ffcf67 0 4px,transparent 5px),radial-gradient(circle at 80% 24%,#ff815e 0 5px,transparent 6px),radial-gradient(circle at 25% 75%,#60d9c0 0 4px,transparent 5px),radial-gradient(circle at 72% 72%,#b881f2 0 5px,transparent 6px);animation:festivalFlash 1s ease-in-out 3}@keyframes festivalPop{0%{transform:scale(.2) rotate(-8deg);opacity:0}60%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1);opacity:1}}@keyframes lionDance{50%{transform:translateY(-20px) rotate(-12deg)}}@keyframes taikodai{50%{transform:translateY(-15px) rotate(8deg)}}@keyframes festivalFlash{50%{filter:brightness(1.8);opacity:.65}}@media(prefers-reduced-motion:reduce){.festivalBurst *{animation:none!important}}';document.head.appendChild(css);
- function celebrate(n){if(busy||n<5)return;busy=true;last=n;const layer=document.createElement('div');layer.className='festivalBurst';layer.innerHTML='<div class=festivalConfetti></div><div class=festivalChant>いやさー！いやさー！</div><div class=festivalBanner>お祭りコンボ！ '+n+'連鎖</div><div class=festivalLion aria-hidden=true>🦁</div><div class=festivalFloat aria-hidden=true>🥁</div>';const pill=combo.closest('.statPill');if(pill){pill.style.position='relative';pill.style.zIndex='30';layer.style.cssText='position:absolute;top:auto;right:auto;left:50%;bottom:calc(100% + 8px);width:min(88vw,520px);height:145px;transform:translateX(-50%);z-index:999;overflow:visible';layer.querySelector('.festivalChant').style.cssText='top:3%;left:0;right:0;text-align:center';layer.querySelector('.festivalBanner').style.cssText='position:absolute;top:34%;font-size:clamp(22px,5.5vw,40px)';pill.appendChild(layer)}else grid.appendChild(layer);setTimeout(()=>{layer.remove();busy=false},1500)}
+ const combo=document.getElementById('combo'),grid=document.getElementById('grid');
+ if(!combo||!grid)return;
+ let last=0,busy=false;
+ const css=document.createElement('style');
+ css.textContent=
+  '.comboFestival,.festivalTaiko{display:none!important}'+
+  '.festivalBurst{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:visible}'+
+  '.festivalBanner{position:absolute;top:34%;left:4%;right:4%;text-align:center;font-weight:1000;line-height:1.05;font-size:clamp(24px,6vw,44px);color:#fff6a7;-webkit-text-stroke:1px #a52220;text-shadow:0 4px 0 #6b1b24,0 0 20px #ffb52f;animation:festivalPop .75s cubic-bezier(.2,1.5,.4,1) both}'+
+  '.festivalBanner span{display:block;margin-top:3px;font-size:.58em;color:#fff;text-shadow:0 2px 6px #6b1b24}'+
+  '.festivalChant{position:absolute;top:0;left:0;right:0;text-align:center;font-size:clamp(18px,4.8vw,30px);font-weight:1000;color:#fff;text-shadow:0 3px #bc352c,0 0 14px #ffcf67;animation:festivalPop .55s ease-out both}'+
+  '.festivalLion{position:absolute;left:1%;bottom:0;font-size:clamp(42px,10vw,72px);filter:drop-shadow(0 3px 4px #052b4266);animation:lionDance .55s ease-in-out infinite alternate}'+
+  '.festivalDrum{position:absolute;right:2%;bottom:0;font-size:clamp(112px,28vw,180px);line-height:1;filter:drop-shadow(0 8px 9px #052b4277);transform-origin:70% 80%;animation:taikodai .48s ease-in-out infinite alternate}'+
+  '.festivalConfetti{position:absolute;inset:0;background:radial-gradient(circle at 14% 28%,#ffcf67 0 5px,transparent 6px),radial-gradient(circle at 79% 20%,#ff815e 0 6px,transparent 7px),radial-gradient(circle at 25% 78%,#60d9c0 0 5px,transparent 6px),radial-gradient(circle at 70% 72%,#b881f2 0 6px,transparent 7px);animation:festivalFlash .7s ease-in-out 2}'+
+  '@keyframes festivalPop{0%{transform:scale(.45) rotate(-6deg);opacity:0}65%{transform:scale(1.08) rotate(2deg);opacity:1}100%{transform:scale(1);opacity:1}}'+
+  '@keyframes lionDance{to{transform:translateY(-11px) rotate(-9deg)}}'+
+  '@keyframes taikodai{to{transform:translateY(-12px) rotate(9deg) scale(1.08)}}'+
+  '@keyframes festivalFlash{50%{filter:brightness(1.8);opacity:.65}}'+
+  '@media(prefers-reduced-motion:reduce){.festivalBurst *{animation-duration:.35s!important;animation-iteration-count:1!important}}';
+ document.head.appendChild(css);
+ function celebrate(n){
+  if(busy||n<5)return;
+  busy=true;last=n;
+  const layer=document.createElement('div');layer.className='festivalBurst';
+  layer.innerHTML='<div class="festivalConfetti" aria-hidden="true"></div><div class="festivalChant">いやさー！いやさー！</div><div class="festivalBanner">お祭りコンボ！<span>'+n+'連鎖</span></div><div class="festivalLion" aria-hidden="true">🦁</div>';  const pill=combo.closest('.statPill');
+  if(pill){pill.style.position='relative';pill.style.zIndex='40';layer.style.cssText='position:absolute;left:50%;bottom:calc(100% + 8px);width:min(92vw,520px);height:145px;transform:translateX(-50%);z-index:999;';pill.appendChild(layer)}
+  else{layer.style.cssText='position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:min(92vw,520px);height:145px;z-index:999;';grid.appendChild(layer)}
+  const drumStage=document.createElement('div');drumStage.className='festivalDrumStage';drumStage.innerHTML='<div class="festivalDrum" aria-hidden="true">🥁</div>';drumStage.style.cssText='position:absolute;inset:0;z-index:999;pointer-events:none;overflow:visible;';grid.style.position='relative';grid.appendChild(drumStage);
+  setTimeout(()=>{layer.remove();drumStage.remove();busy=false},1800);
+ }
  new MutationObserver(()=>{const n=Number((combo.textContent.match(/[0-9]+/)||[])[0])||0;if(n>=5&&n!==last)celebrate(n);if(n===0)last=0}).observe(combo,{childList:true,characterData:true,subtree:true});
 })();
-</script>
 </script>
